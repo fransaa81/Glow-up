@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -23,11 +23,11 @@ export default function LoginPage() {
   const [showHint, setShowHint] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
 
-  // Verificar si ya está autenticado al cargar la página
-  useState(() => {
+  // Verificar autenticación solo en cliente para evitar errores en prerender
+  useEffect(() => {
     const auth = sessionStorage.getItem("authenticated") === "true"
     setIsAuthenticated(auth)
-  })
+  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
